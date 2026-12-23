@@ -53,8 +53,10 @@ def main():
             st.session_state.clear(); st.rerun()
         st.divider()
         if user['role']=='admin':
-            nav=st.radio('Workspace',['Dashboard','Create vacancy','Applications','Shortlist & talent pool','Automation monitor'],label_visibility='collapsed',key='admin_nav')
-            views={'Dashboard':admin.dashboard,'Create vacancy':admin.create_vacancy,'Applications':admin.applications,'Shortlist & talent pool':admin.shortlist,'Automation monitor':admin.automation}
+            if 'next_admin_nav' in st.session_state:
+                st.session_state.admin_nav=st.session_state.pop('next_admin_nav')
+            nav=st.radio('Workspace',['Dashboard','Create vacancy','Applications','Shortlist & talent pool','Automation monitor','Admin team'],label_visibility='collapsed',key='admin_nav')
+            views={'Dashboard':admin.dashboard,'Create vacancy':admin.create_vacancy,'Applications':admin.applications,'Shortlist & talent pool':admin.shortlist,'Automation monitor':admin.automation,'Admin team':admin.team}
         else:
             if 'next_candidate_nav' in st.session_state:st.session_state.candidate_nav=st.session_state.pop('next_candidate_nav')
             nav=st.radio('Workspace',['Browse vacancies','Apply','My applications'],label_visibility='collapsed',key='candidate_nav')

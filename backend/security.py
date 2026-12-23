@@ -40,7 +40,7 @@ def normalize_email(value):
 
 def token(user):
     now = datetime.now(timezone.utc)
-    return jwt.encode({'sub': user['id'], 'iat': now, 'exp': now + timedelta(hours=4)}, secret(), algorithm='HS256')
+    return jwt.encode({'sub': user['id'], 'role': user['role'], 'iat': now, 'exp': now + timedelta(hours=4)}, secret(), algorithm='HS256')
 
 
 def current_user(credentials: HTTPAuthorizationCredentials = Depends(bearer)):
@@ -51,7 +51,7 @@ def current_user(credentials: HTTPAuthorizationCredentials = Depends(bearer)):
     except jwt.InvalidTokenError:
         raise HTTPException(401, 'Session expired. Please log in again.')
     user = one('SELECT id,email,full_name,role FROM recruitment.portal_users WHERE id=%s', (payload['sub'],))
-    if not user:
+    if not user or user['role'] != payload.get('role'):
         raise HTTPException(401, 'Account unavailable.')
     return user
 

@@ -96,6 +96,8 @@ def show_applications():
     for item in apps:
         with st.container(border=True):
             st.subheader(item['title'])
+            if not item['is_open']:
+                st.caption('Applications closed - Your submission remains on file.')
             st.write('Status: **'+item['status'].replace('_',' ').title()+'**')
             st.caption('Submitted: '+str(item['created_at']))
             if item.get('talent_consent_until'):

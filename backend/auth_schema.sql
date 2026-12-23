@@ -13,3 +13,10 @@ CREATE TABLE IF NOT EXISTS recruitment.human_reviews (
     notes text NOT NULL DEFAULT '',
     updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE recruitment.vacancies
+    ADD COLUMN IF NOT EXISTS original_deadline timestamptz,
+    ADD COLUMN IF NOT EXISTS closed_by text REFERENCES recruitment.portal_users(id);
+
+ALTER TABLE recruitment.applications
+    ADD COLUMN IF NOT EXISTS document_evidence jsonb NOT NULL DEFAULT '{}';
